@@ -1,1 +1,455 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แผนการจัดการเรียนรู้ดิจิทัล: กฎการอนุรักษ์พลังงานกล</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <!-- MathJax -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- SweetAlert2 (Popup สวยๆ) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #f8fafc; }
+        h1, h2, h3, h4, h5, h6, .font-prompt { font-family: 'Prompt', sans-serif; }
+        .math-display { overflow-x: auto; overflow-y: hidden; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+    </style>
+</head>
+<body class="text-gray-800 pb-20">
+
+    <!-- Navbar -->
+    <nav class="bg-slate-900 text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-atom text-2xl text-blue-400"></i>
+                <div>
+                    <span class="font-bold text-lg font-prompt block leading-tight">Physics Lesson Plan</span>
+                    <span class="text-xs text-slate-400">Active Learning & Simulation</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto max-w-5xl p-4 md:p-8 my-6 bg-white shadow-xl rounded-xl border border-slate-200">
+        
+        <!-- Header: School & Teacher Info -->
+        <header class="border-b-4 border-blue-500 pb-6 mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-6">
+                <div class="flex-1">
+                    <h5 class="text-blue-600 font-bold uppercase tracking-wide text-sm mb-1">กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</h5>
+                    <h1 class="text-3xl md:text-4xl font-bold text-slate-900 font-prompt">โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ</h1>
+                    <div class="mt-4 space-y-1">
+                        <h2 class="text-2xl font-bold text-slate-800">เรื่อง กฎการอนุรักษ์พลังงานกล</h2>
+                        <h3 class="text-lg text-slate-500 font-light">(Conservation of Mechanical Energy)</h3>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 min-w-[280px] shadow-sm">
+                    <div class="flex items-center gap-3 mb-2 border-b border-slate-200 pb-2">
+                        <div class="bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-500">ครูผู้สอน</p>
+                            <p class="font-bold text-slate-900">นายศรายุธ ตัวลือ</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-sm text-slate-700">
+                        <p class="flex justify-between"><span><i class="fa-solid fa-book-journal-whills mr-2 text-blue-500"></i>วิชา:</span> <span class="font-bold">ฟิสิกส์ 2 (ว32201)</span></p>
+                        <p class="flex justify-between"><span><i class="fa-solid fa-users mr-2 text-blue-500"></i>ชั้น:</span> <span class="font-bold">มัธยมศึกษาปีที่ 4</span></p>
+                        <p class="flex justify-between"><span><i class="fa-regular fa-clock mr-2 text-blue-500"></i>เวลา:</span> <span class="font-bold">2 คาบ (100 นาที)</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Innovation Link Button -->
+            <div class="mt-6 p-4 bg-gradient-to-r from-slate-800 to-slate-900 rounded-lg text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="bg-blue-500/20 text-blue-400 p-3 rounded-full border border-blue-500/30">
+                        <i class="fa-solid fa-laptop-code text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg font-prompt text-blue-300">สื่อจำลองสถานการณ์ (Simulation)</h3>
+                        <p class="text-slate-300 text-sm">PhET Interactive Simulations: Energy Skate Park</p>
+                    </div>
+                </div>
+                <a href="https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_th.html" target="_blank" class="bg-blue-500 text-white px-6 py-2 rounded-full font-bold hover:bg-blue-600 transition shadow-md transform hover:scale-105 flex items-center justify-center whitespace-nowrap w-full md:w-auto">
+                    <i class="fa-solid fa-play mr-2"></i> เปิดใช้งาน PhET
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column: Info & Standards -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Learning Outcomes -->
+                <div class="bg-blue-50 p-5 rounded-lg border-l-4 border-blue-500 shadow-sm">
+                    <h3 class="font-bold text-lg text-blue-800 mb-3 font-prompt">
+                        <i class="fa-solid fa-bullseye mr-2"></i> ผลการเรียนรู้
+                    </h3>
+                    <p class="text-sm text-slate-700 leading-relaxed text-justify">
+                        "อธิบาย อภิปราย และคำนวณพลังงานจลน์ พลังงานศักย์ พลังงานกล และทดลองหาความสัมพันธ์ระหว่างปริมาณเหล่านี้ รวมทั้งนำความรู้ไปใช้อธิบายกฎการอนุรักษ์พลังงานกล"
+                    </p>
+                </div>
+
+                <!-- Concept & Equations -->
+                <div class="bg-white p-5 rounded-lg border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-lg text-slate-800 mb-3 font-prompt flex items-center">
+                        <i class="fa-solid fa-square-root-variable text-blue-500 mr-2"></i> แนวคิดและสมการสำคัญ
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-slate-50 p-3 rounded text-center border border-slate-200">
+                            <span class="text-xs text-slate-500 block mb-1">พลังงานกล (Mechanical Energy)</span>
+                            <div class="math-display font-prompt font-bold text-slate-800">
+                                $$E = E_k + E_p$$
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded text-center border border-slate-200">
+                            <span class="text-xs text-slate-500 block mb-1">กฎการอนุรักษ์พลังงานกล</span>
+                            <div class="math-display font-prompt font-bold text-blue-600">
+                                $$E_1 = E_2$$
+                                $$E_{k1} + E_{p1} = E_{k2} + E_{p2}$$
+                            </div>
+                            <p class="text-xs text-slate-500 mt-2">*(เมื่อไม่มีแรงภายนอกมากระทำ)*</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Objectives (KPA) -->
+                <div class="bg-slate-50 p-5 rounded-lg border border-slate-200">
+                    <h3 class="font-bold text-lg text-slate-900 mb-3 font-prompt">
+                        <i class="fa-solid fa-list-check mr-2 text-blue-500"></i> จุดประสงค์ (KPA)
+                    </h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex gap-2">
+                            <span class="badge bg-blue-100 text-blue-800 px-2 rounded font-bold border border-blue-200">K</span>
+                            <span class="text-slate-700">อธิบายกฎการอนุรักษ์พลังงานกลได้ถูกต้อง</span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="badge bg-green-100 text-green-800 px-2 rounded font-bold border border-green-200">P</span>
+                            <span class="text-slate-700">คำนวณหาปริมาณต่างๆ ที่เกี่ยวข้องโดยใช้สมการอนุรักษ์พลังงานกล และใช้แบบจำลอง PhET ได้</span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="badge bg-red-100 text-red-800 px-2 rounded font-bold border border-red-200">A</span>
+                            <span class="text-slate-700">มีความรับผิดชอบต่องานที่ได้รับมอบหมายและทำงานร่วมกับผู้อื่นได้</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Column: Learning Process (5E Model) -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl border border-slate-200 shadow-lg overflow-hidden">
+                    <div class="bg-slate-900 p-4 border-b border-slate-800 flex justify-between items-center">
+                        <h3 class="font-bold text-xl text-blue-400 font-prompt">
+                            <i class="fa-solid fa-person-chalkboard mr-2"></i> กิจกรรมการเรียนรู้ (5E Instructional Model)
+                        </h3>
+                    </div>
+
+                    <div class="p-6 space-y-6">
+                        
+                        <!-- Step 1 -->
+                        <div class="relative pl-8 border-l-2 border-blue-300">
+                            <div class="absolute -left-[17px] top-0 bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow-sm">1</div>
+                            <h4 class="font-bold text-slate-900 font-prompt text-lg">ขั้นสร้างความสนใจ (Engagement) <span class="text-xs bg-slate-200 px-2 py-1 rounded ml-2 text-slate-600">10 นาที</span></h4>
+                            <div class="mt-2 text-slate-700 text-sm space-y-2">
+                                <p>• ครูนำเข้าสู่บทเรียนโดยเปิดคลิปวิดีโอ <b>รถไฟเหาะตีลังกา (Roller Coaster)</b> และตั้งคำถามกระตุ้นความคิด</p>
+                                <div class="bg-slate-50 p-3 rounded border border-slate-200 text-slate-600 italic">
+                                    "นักเรียนคิดว่า เพราะเหตุใดรถไฟเหาะถึงสามารถเคลื่อนที่ตีลังกาได้โดยไม่มีเครื่องยนต์ขับเคลื่อนในขณะที่กำลังลงมาจากจุดสูงสุด?"
+                                </div>
+                                <p>• นักเรียนร่วมกันระดมสมองตอบคำถาม (ดึงความรู้เรื่องพลังงานศักย์และพลังงานจลน์)</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="relative pl-8 border-l-2 border-blue-300">
+                            <div class="absolute -left-[17px] top-0 bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow-sm">2</div>
+                            <h4 class="font-bold text-slate-900 font-prompt text-lg">ขั้นสำรวจและค้นหา (Exploration) <span class="text-xs bg-slate-200 px-2 py-1 rounded ml-2 text-slate-600">30 นาที</span></h4>
+                            <div class="mt-2 text-slate-700 text-sm space-y-2">
+                                <span class="inline-block bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded font-bold mb-1 border border-blue-200">[Task: PhET Simulation]</span>
+                                <p>• แบ่งกลุ่มนักเรียนกลุ่มละ 4 คน ให้แต่ละกลุ่มเข้าใช้โปรแกรมจำลอง <b>PhET: Energy Skate Park</b> ผ่านแท็บเล็ต/สมาร์ทโฟน</p>
+                                <p>• ให้นักเรียนออกแบบรางสเก็ตของตนเอง และเปิดดูกราฟแท่งพลังงาน (Bar Graph)</p>
+                                <p>• สังเกตและบันทึกผลว่า: เมื่อนักสเก็ตอยู่ที่จุดสูงสุด พลังงานใดมีค่ามากที่สุด และเมื่อถึงจุดต่ำสุด พลังงานใดมีค่ามากที่สุด พลังงานรวม (Total Energy) เปลี่ยนแปลงหรือไม่?</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="relative pl-8 border-l-2 border-blue-300">
+                            <div class="absolute -left-[17px] top-0 bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow-sm">3</div>
+                            <h4 class="font-bold text-slate-900 font-prompt text-lg">ขั้นอธิบายและลงข้อสรุป (Explanation) <span class="text-xs bg-slate-200 px-2 py-1 rounded ml-2 text-slate-600">20 นาที</span></h4>
+                            <div class="mt-2 text-slate-700 text-sm space-y-2">
+                                <p>• ตัวแทนกลุ่มนำเสนอผลการสังเกตจาก Simulation</p>
+                                <p>• ครูและนักเรียนร่วมกันสรุปผลจนได้ข้อสรุปว่า <i>"ผลรวมของพลังงานศักย์และพลังงานจลน์มีค่าคงตัวเสมอ"</i> (ในกรณีที่ไม่มีแรงเสียดทาน)</p>
+                                <p>• ครูเขียนสมการคณิตศาสตร์บนกระดาน: <b>$E_{k1} + E_{p1} = E_{k2} + E_{p2}$</b> และอธิบายตัวแปรแต่ละตัว</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="relative pl-8 border-l-2 border-blue-300">
+                            <div class="absolute -left-[17px] top-0 bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow-sm">4</div>
+                            <h4 class="font-bold text-slate-900 font-prompt text-lg">ขั้นขยายความรู้ (Elaboration) <span class="text-xs bg-slate-200 px-2 py-1 rounded ml-2 text-slate-600">30 นาที</span></h4>
+                            <div class="mt-2 text-slate-700 text-sm space-y-2">
+                                <p>• ครูยกตัวอย่างโจทย์ปัญหาบนกระดาน เช่น การปล่อยวัตถุตกจากตึกสูง หรือการโยนวัตถุขึ้นในแนวดิ่ง</p>
+                                <p>• ให้นักเรียนฝึกทำโจทย์แบบฝึกหัด 2-3 ข้อ โดยใช้กระบวนการแก้ปัญหาทางฟิสิกส์ (วาดภาพ -> กำหนดจุด 1, 2 -> ตั้งสมการ -> แทนค่า)</p>
+                                <p>• ครูเดินตรวจตราและให้คำแนะนำกลุ่มที่ติดขัดอย่างใกล้ชิด</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="relative pl-8 border-l-2 border-blue-300">
+                            <div class="absolute -left-[17px] top-0 bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow-sm">5</div>
+                            <h4 class="font-bold text-slate-900 font-prompt text-lg">ขั้นประเมินผล (Evaluation) <span class="text-xs bg-slate-200 px-2 py-1 rounded ml-2 text-slate-600">10 นาที</span></h4>
+                            <div class="mt-2 text-slate-700 text-sm space-y-2">
+                                <p>• สุ่มนักเรียนออกมาเฉลยแบบฝึกหัดหน้าชั้นเรียน</p>
+                                <p>• นักเรียนทำ Quiz สั้นๆ ผ่าน Quizizz จำนวน 5 ข้อ เพื่อตรวจสอบความเข้าใจรายบุคคลก่อนหมดเวลา</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evaluation Table -->
+        <div class="mt-8 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-slate-900 p-3 text-white border-b border-slate-800">
+                <h3 class="font-bold font-prompt text-center text-blue-400"><i class="fa-solid fa-clipboard-check mr-2"></i> การวัดและประเมินผล</h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-slate-600">
+                    <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 border-b border-slate-200">จุดประสงค์</th>
+                            <th scope="col" class="px-6 py-3 border-b border-slate-200">วิธีการประเมิน</th>
+                            <th scope="col" class="px-6 py-3 border-b border-slate-200">เครื่องมือ</th>
+                            <th scope="col" class="px-6 py-3 border-b border-slate-200">เกณฑ์การผ่าน</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-white border-b border-slate-100 hover:bg-slate-50">
+                            <td class="px-6 py-4 font-medium text-slate-900">อธิบายกฎการอนุรักษ์พลังงานกล (K)</td>
+                            <td class="px-6 py-4">ตรวจใบกิจกรรม PhET และการอภิปราย</td>
+                            <td class="px-6 py-4">แบบประเมินใบกิจกรรม</td>
+                            <td class="px-6 py-4">ผ่านเกณฑ์ร้อยละ 70 ขึ้นไป</td>
+                        </tr>
+                        <tr class="bg-white border-b border-slate-100 hover:bg-slate-50">
+                            <td class="px-6 py-4 font-medium text-slate-900">คำนวณหาปริมาณต่างๆ ได้ (P)</td>
+                            <td class="px-6 py-4">ตรวจแบบฝึกหัด และคะแนนจาก Quizizz</td>
+                            <td class="px-6 py-4">แบบฝึกหัด / ระบบ Quizizz</td>
+                            <td class="px-6 py-4">ตอบถูกอย่างน้อย 3 ใน 5 ข้อ</td>
+                        </tr>
+                        <tr class="bg-white hover:bg-slate-50">
+                            <td class="px-6 py-4 font-medium text-slate-900">ความรับผิดชอบและการทำงานกลุ่ม (A)</td>
+                            <td class="px-6 py-4">สังเกตพฤติกรรมระหว่างทำกิจกรรม PhET</td>
+                            <td class="px-6 py-4">แบบประเมินพฤติกรรม</td>
+                            <td class="px-6 py-4">ได้ระดับคุณภาพ "ดี" ขึ้นไป</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Feedback & Supervision Section (เชื่อมต่อกับ Google Apps Script) -->
+        <div class="mt-8 bg-slate-50 rounded-xl border border-slate-200 p-6 shadow-sm">
+            <h3 class="font-bold text-lg text-slate-900 mb-4 font-prompt border-b border-slate-300 pb-2">
+                <i class="fa-solid fa-comment-dots mr-2 text-blue-500"></i> บันทึกหลังการสอนและข้อเสนอแนะจากการนิเทศ
+            </h3>
+            
+            <form id="supervisionForm" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อผู้นิเทศ</label>
+                        <input type="text" id="supervisorName" required class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="ระบุชื่อ-สกุล">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">ตำแหน่ง</label>
+                        <select id="supervisorRole" class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                            <option value="หัวหน้ากลุ่มสาระฯ">หัวหน้ากลุ่มสาระฯ วิทยาศาสตร์</option>
+                            <option value="รองผู้อำนวยการฝ่ายวิชาการ">รองผู้อำนวยการฝ่ายวิชาการ</option>
+                            <option value="ผู้อำนวยการสถานศึกษา">ผู้อำนวยการสถานศึกษา</option>
+                            <option value="ครูพี่เลี้ยง/เพื่อนครู">ครูพี่เลี้ยง/เพื่อนครู</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">ข้อเสนอแนะ / ความคิดเห็น</label>
+                    <textarea id="supervisionComment" required rows="3" class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="พิมพ์ข้อเสนอแนะที่นี่..."></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2 mt-4">
+                    <button type="button" onclick="fetchSupervisionSummary(true)" class="px-4 py-2 bg-slate-200 text-slate-800 rounded-lg hover:bg-slate-300 transition font-medium text-sm">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> โหลดข้อมูล
+                    </button>
+                    <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition shadow-md font-bold text-sm">
+                        <i class="fa-solid fa-paper-plane mr-1"></i> ส่งข้อเสนอแนะ
+                    </button>
+                </div>
+            </form>
+
+            <!-- Display Area for Summaries -->
+            <div class="mt-6 pt-4 border-t border-slate-300">
+                <h4 class="font-bold text-sm text-slate-800 mb-3"><i class="fa-solid fa-history mr-1 text-blue-500"></i> ประวัติการนิเทศ (ข้อมูลจาก Google Sheets)</h4>
+                <div id="supervisionSummaryArea" class="bg-white rounded-lg p-4 border border-slate-200 min-h-[100px] max-h-[300px] overflow-y-auto space-y-3 shadow-inner">
+                    <p class="text-slate-400 italic text-center mt-4 text-sm">กำลังเชื่อมต่อข้อมูล...</p>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="mt-12 text-center text-sm text-slate-500 border-t border-slate-200 pt-6">
+            <p>แผนการจัดการเรียนรู้เชิงรุก (Active Learning) ด้วยการบูรณาการเทคโนโลยี</p>
+            <p class="mt-1">พัฒนาโดย นายศรายุธ ตัวลือ | โรงเรียนห้องสอนศึกษา ในพระอุปถัมภ์ฯ</p>
+        </footer>
+
+    </div>
+
+    <!-- Script สำหรับเชื่อมต่อ Google Apps Script -->
+    <script>
+        // =========================================================================
+        // เอา Web App URL อันใหม่ที่เพิ่ง Deploy มาวางในเครื่องหมายคำพูดด้านล่างนี้เลยครับ
+        // =========================================================================
+        const HARDCODED_URL = "https://script.google.com/macros/s/AKfycbyD64tHCAy6VgYs7p2NS0MaAYAhref1kyNZLCZ9eJVWkDEeaiGDGkkvFF9kP5IQiQuR/exec"; 
+
+        document.getElementById('supervisionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if(HARDCODED_URL === "[PUT_YOUR_SCRIPT_URL_HERE]" || HARDCODED_URL === "") {
+                Swal.fire({ icon: 'warning', title: 'ยังไม่ได้ตั้งค่า URL', text: 'กรุณาใส่ Web App URL ของ Google Apps Script ในตัวแปร HARDCODED_URL ก่อนใช้งาน', confirmButtonColor: '#3b82f6' });
+                return;
+            }
+
+            const name = document.getElementById('supervisorName').value;
+            const role = document.getElementById('supervisorRole').value;
+            const comment = document.getElementById('supervisionComment').value;
+            const teacherName = "นายศรายุธ ตัวลือ";
+            const lessonTopic = "กฎการอนุรักษ์พลังงานกล (ฟิสิกส์)";
+
+            // แสดง Loading Popup
+            Swal.fire({
+                title: 'กำลังส่งข้อมูล...',
+                text: 'กรุณารอสักครู่',
+                allowOutsideClick: false,
+                didOpen: () => { Swal.showLoading() }
+            });
+
+            // สร้าง Payload แบบ URLSearchParams (ปลอดภัยจากปัญหาส่วนใหญ่ของ CORS ใน Apps Script)
+            const formData = new URLSearchParams();
+            formData.append('action', 'addComment');
+            formData.append('teacherName', teacherName);
+            formData.append('lessonTopic', lessonTopic);
+            formData.append('supervisorName', name);
+            formData.append('supervisorRole', role);
+            formData.append('comment', comment);
+
+            // POST Data ไปยัง Google Apps Script
+            fetch(HARDCODED_URL, {
+                method: 'POST',
+                // ในกรณีใช้ URLSearchParams ตัวเบราว์เซอร์จะเซ็ต header เป็น 'application/x-www-form-urlencoded' ให้อัตโนมัติอยู่แล้ว
+                body: formData
+            })
+            .then(response => {
+                // Apps script จะตอบกลับมา อาจจะเป็น opaque ในโหมดดักจับข้ามโดเมน
+                if (!response.ok && response.type !== 'opaque') throw new Error('Network Error');
+                return response.json().catch(() => ({ status: 'success' })); 
+            })
+            .then(data => {
+                Swal.fire({ icon: 'success', title: 'บันทึกสำเร็จ!', text: 'ข้อมูลถูกส่งไปยัง Google Sheets เรียบร้อยแล้ว', confirmButtonColor: '#3b82f6' });
+                document.getElementById('supervisionForm').reset();
+                fetchSupervisionSummary(false); // โหลดข้อมูลใหม่มาแสดง
+            })
+            .catch(error => {
+                console.warn('Fetch POST Error:', error);
+                Swal.fire({ 
+                    icon: 'error', 
+                    title: 'เชื่อมต่อล้มเหลว', 
+                    html: 'ไม่สามารถส่งข้อมูลได้ โปรดตรวจสอบ URL หรือสถานะการ Deploy', 
+                    confirmButtonColor: '#d33' 
+                });
+            });
+        });
+
+        // ฟังก์ชันดึงข้อมูล (GET) จาก Google Sheet
+        function fetchSupervisionSummary(showLoading = true) {
+            if(HARDCODED_URL === "[PUT_YOUR_SCRIPT_URL_HERE]" || HARDCODED_URL === "") {
+                document.getElementById('supervisionSummaryArea').innerHTML = '<p class="text-slate-400 italic text-center mt-4 text-sm">ยังไม่ได้เชื่อมต่อระบบ (รอใส่ URL)</p>';
+                return;
+            }
+
+            const fetchData = () => {
+                // แนบค่าเวลา (?t=...) เพื่อป้องกันเบราว์เซอร์จำข้อมูลเก่า (Cache)
+                fetch(HARDCODED_URL + "?action=getComments&t=" + new Date().getTime(), {
+                    method: 'GET'
+                })
+                    .then(response => {
+                        if (!response.ok) throw new Error('Network Error');
+                        return response.json();
+                    })
+                    .then(data => {
+                        const area = document.getElementById('supervisionSummaryArea');
+                        area.innerHTML = '';
+                        
+                        if(data.status === 'success' && data.data && data.data.length > 0) {
+                            // นำข้อมูลใหม่สุดขึ้นก่อน
+                            const reversedData = [...data.data].reverse();
+                            reversedData.forEach(item => {
+                                const dateStr = item.timestamp ? new Date(item.timestamp).toLocaleString('th-TH') : 'ไม่ระบุเวลา';
+                                area.innerHTML += `
+                                    <div class="bg-slate-50 p-3 rounded border border-slate-200 relative mb-2 shadow-sm">
+                                        <div class="flex justify-between items-start mb-1">
+                                            <span class="font-bold text-sm text-slate-900"><i class="fa-solid fa-user-circle mr-1 text-blue-500"></i> ${item.supervisorName} <span class="text-xs font-normal text-slate-500">(${item.supervisorRole})</span></span>
+                                        </div>
+                                        <p class="text-sm text-slate-700 pl-5 border-l-2 border-blue-300 ml-1 py-1">"${item.comment}"</p>
+                                        <span class="text-slate-400 text-[10px] block mt-1"><i class="fa-regular fa-clock mr-1"></i> ${dateStr}</span>
+                                    </div>
+                                `;
+                            });
+                        } else {
+                            area.innerHTML = '<p class="text-slate-400 italic text-center mt-4 text-sm">ยังไม่มีข้อเสนอแนะในระบบ</p>';
+                        }
+                    })
+                    .catch(err => {
+                        console.warn('Fetch GET Error:', err);
+                        const area = document.getElementById('supervisionSummaryArea');
+                        area.innerHTML = '<div class="text-red-500 text-center text-sm p-4 bg-red-50 rounded-lg border border-red-200"><i class="fa-solid fa-circle-exclamation mb-2 text-xl"></i><br>ไม่สามารถโหลดข้อมูลจาก Google Sheets ได้</div>';
+                    });
+            };
+
+            if(showLoading) {
+                Swal.fire({ title: 'กำลังโหลดข้อมูล...', timer: 1000, didOpen: () => Swal.showLoading() }).then(() => {
+                    fetchData();
+                });
+            } else {
+                fetchData();
+            }
+        }
+
+        // โหลดข้อมูลอัตโนมัติเมื่อเปิดหน้าเว็บ
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                fetchSupervisionSummary(false); 
+            }, 500);
+        });
+    </script>
+</body>
+</html>
